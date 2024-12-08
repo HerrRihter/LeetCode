@@ -7,12 +7,13 @@ class Solution {
     public int singleNumber(int[] nums) {
         Map<Integer, Integer> map = new HashMap<>();
         for (int num : nums) {
-                map.put(num, map.getOrDefault(num, 0) + 1);
+            map.compute(num, (k, v) -> v == null ? 1 : null);
         }
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
             if (entry.getValue() == 1) {
                 return entry.getKey();
             }
-        } return 0;
+        }
+        return 0;
     }
 }
